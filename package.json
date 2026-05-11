@@ -10,10 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@eddy8mame/workflow-schemas": "^1.0.0",
+    "@eddy8mame/workflow-schemas": "^1.4.0",
     "@xyflow/react": "^12.10.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
+    "zod": "^4.4.3",
     "zustand": "^5.0.13"
   },
   "devDependencies": {
