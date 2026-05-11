@@ -105,7 +105,9 @@ function resolveField(
 
   // If the type is unknown, log a warning for developers but fallback to 'string' for the user
   if (!fieldType && prop.type) {
-    console.warn(`Unknown schema type "${prop.type}" for field "${key}". Falling back to string input.`);
+    console.warn(
+      `Unknown schema type "${prop.type}" for field "${key}". Falling back to string input.`,
+    );
   }
 
   return {

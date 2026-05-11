@@ -1,6 +1,6 @@
-import { useWorkflowStore } from '../../store/workflowStore';
-import { nodeRegistry } from '../../schemas/nodeRegistry';
-import type { SchemaField } from '../../types/nodes';
+import { nodeRegistry } from "../../schemas/nodeRegistry";
+import { useWorkflowStore } from "../../store/workflowStore";
+import type { SchemaField } from "../../types/nodes";
 
 export function PropertyPanel() {
   const selectedNodeId = useWorkflowStore((s) => s.selectedNodeId);
@@ -36,33 +36,34 @@ export function PropertyPanel() {
     if (!shouldShow(field)) return null;
 
     const value = config[field.key];
-    const onChange = (val: unknown) => updateNodeConfig(selectedNode!.id, field.key, val);
+    const onChange = (val: unknown) =>
+      updateNodeConfig(selectedNode!.id, field.key, val);
 
     switch (field.type) {
-      case 'string':
+      case "string":
         return (
           <input
             type="text"
             className="property-panel__input"
-            value={(value as string) ?? ''}
+            value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
             placeholder={field.description}
           />
         );
 
-      case 'number':
+      case "number":
         return (
           <input
             type="number"
             className="property-panel__input"
-            value={(value as number) ?? ''}
+            value={(value as number) ?? ""}
             onChange={(e) => onChange(Number(e.target.value))}
             min={field.min}
             max={field.max}
           />
         );
 
-      case 'boolean':
+      case "boolean":
         return (
           <label className="property-panel__toggle">
             <input
@@ -72,16 +73,16 @@ export function PropertyPanel() {
             />
             <span className="property-panel__toggle-slider" />
             <span className="property-panel__toggle-label">
-              {(value as boolean) ? 'Enabled' : 'Disabled'}
+              {(value as boolean) ? "Enabled" : "Disabled"}
             </span>
           </label>
         );
 
-      case 'enum':
+      case "enum":
         return (
           <select
             className="property-panel__select"
-            value={(value as string) ?? ''}
+            value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
           >
             <option value="">Select...</option>
@@ -94,19 +95,28 @@ export function PropertyPanel() {
         );
 
       default:
-        return <span className="property-panel__unsupported">Unsupported type: {field.type}</span>;
+        return (
+          <span className="property-panel__unsupported">
+            Unsupported type: {field.type}
+          </span>
+        );
     }
   }
 
   return (
     <div className="property-panel">
       {/* Node header */}
-      <div className="property-panel__header" style={{ borderLeftColor: registration.color }}>
+      <div
+        className="property-panel__header"
+        style={{ borderLeftColor: registration.color }}
+      >
         <div className="property-panel__header-top">
           <h3 className="property-panel__title">{registration.label}</h3>
           <span className="property-panel__tier">{registration.tier}</span>
         </div>
-        <p className="property-panel__description">{registration.description}</p>
+        <p className="property-panel__description">
+          {registration.description}
+        </p>
         <div className="property-panel__node-id">ID: {selectedNode.id}</div>
       </div>
 
@@ -119,9 +129,11 @@ export function PropertyPanel() {
             <div key={field.key} className="property-panel__field">
               <label className="property-panel__label">
                 {field.label}
-                {field.required && <span className="property-panel__required">*</span>}
+                {field.required && (
+                  <span className="property-panel__required">*</span>
+                )}
               </label>
-              {field.description && field.type !== 'string' && (
+              {field.description && field.type !== "string" && (
                 <div className="property-panel__hint">{field.description}</div>
               )}
               {renderField(field)}
@@ -138,7 +150,9 @@ export function PropertyPanel() {
           {registration.inputs.map((p) => (
             <div key={p.id} className="property-panel__contract-item">
               <span className="property-panel__contract-name">{p.label}</span>
-              <code className="property-panel__contract-type">{p.dataType}</code>
+              <code className="property-panel__contract-type">
+                {p.dataType}
+              </code>
             </div>
           ))}
         </div>
@@ -147,7 +161,9 @@ export function PropertyPanel() {
           {registration.outputs.map((p) => (
             <div key={p.id} className="property-panel__contract-item">
               <span className="property-panel__contract-name">{p.label}</span>
-              <code className="property-panel__contract-type">{p.dataType}</code>
+              <code className="property-panel__contract-type">
+                {p.dataType}
+              </code>
             </div>
           ))}
         </div>
@@ -175,7 +191,9 @@ export function PropertyPanel() {
         <div className="property-panel__errors">
           <div className="property-panel__section-title">Validation Errors</div>
           {selectedNode.data.validationErrors.map((err, i) => (
-            <div key={i} className="property-panel__error">{err}</div>
+            <div key={i} className="property-panel__error">
+              {err}
+            </div>
           ))}
         </div>
       )}

@@ -1,19 +1,20 @@
-import { useCallback, useRef, type DragEvent, useEffect } from 'react';
-import {
-  ReactFlow,
-  Background,
-  Controls,
-  MiniMap,
-  BackgroundVariant,
-  ConnectionLineType,
-  type ReactFlowInstance,
-  type Node,
-} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
+import {
+  Background,
+  BackgroundVariant,
+  ConnectionLineType,
+  Controls,
+  MiniMap,
+  type Node,
+  ReactFlow,
+  type ReactFlowInstance,
+} from '@xyflow/react';
+import { type DragEvent, useCallback, useEffect,useRef } from 'react';
+
 import { useWorkflowStore } from '../../store/workflowStore';
-import { WorkflowNode } from './WorkflowNode';
 import type { WorkflowNodeData } from '../../types/nodes';
+import { WorkflowNode } from './WorkflowNode';
 
 /** 
  * Define nodeTypes outside the component to prevent re-renders.

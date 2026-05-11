@@ -1,16 +1,17 @@
-import { create } from 'zustand';
 import {
-  type Node,
-  type Edge,
-  type Connection,
-  applyNodeChanges,
-  applyEdgeChanges,
   addEdge,
-  type NodeChange,
+  applyEdgeChanges,
+  applyNodeChanges,
+  type Connection,
+  type Edge,
   type EdgeChange,
-} from '@xyflow/react';
-import type { WorkflowNodeData, WorkflowConfig } from '../types/nodes';
-import { nodeRegistry } from '../schemas/nodeRegistry';
+  type Node,
+  type NodeChange,
+} from "@xyflow/react";
+import { create } from "zustand";
+
+import { nodeRegistry } from "../schemas/nodeRegistry";
+import type { WorkflowConfig, WorkflowNodeData } from "../types/nodes";
 
 // ---------------------------------------------------------------------------
 // Undo/Redo snapshot
@@ -73,14 +74,16 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
   selectedNodeId: null,
   past: [],
   future: [],
-  workflowName: 'Untitled Workflow',
-  workflowVersion: '1.0.0',
+  workflowName: "Untitled Workflow",
+  workflowVersion: "1.0.0",
 
   // ---------------------------------------------------------------------------
   // Graph changes (React Flow callbacks)
   // ---------------------------------------------------------------------------
   onNodesChange: (changes) => {
-    set({ nodes: applyNodeChanges(changes, get().nodes) as Node<WorkflowNodeData>[] });
+    set({
+      nodes: applyNodeChanges(changes, get().nodes) as Node<WorkflowNodeData>[],
+    });
   },
 
   onEdgesChange: (changes) => {
@@ -111,7 +114,7 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
 
     const newNode: Node<WorkflowNodeData> = {
       id: nextNodeId(),
-      type: 'workflowNode',
+      type: "workflowNode",
       position,
       data: {
         registrationType: registration.type,
@@ -136,7 +139,9 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
     get().pushSnapshot();
     set({
       nodes: nodes.filter((n) => n.id !== selectedNodeId),
-      edges: edges.filter((e) => e.source !== selectedNodeId && e.target !== selectedNodeId),
+      edges: edges.filter(
+        (e) => e.source !== selectedNodeId && e.target !== selectedNodeId,
+      ),
       selectedNodeId: null,
     });
   },
@@ -161,20 +166,31 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
         const errors: string[] = [];
         if (registration) {
           for (const field of registration.schema) {
-            if (field.required && (newConfig[field.key] === undefined || newConfig[field.key] === '')) {
+            if (
+              field.required &&
+              (newConfig[field.key] === undefined ||
+                newConfig[field.key] === "")
+            ) {
               errors.push(`${field.label} is required`);
             }
-            if (field.type === 'number' && newConfig[field.key] !== undefined) {
+            if (field.type === "number" && newConfig[field.key] !== undefined) {
               const num = Number(newConfig[field.key]);
-              if (field.min !== undefined && num < field.min) errors.push(`${field.label} must be ≥ ${field.min}`);
-              if (field.max !== undefined && num > field.max) errors.push(`${field.label} must be ≤ ${field.max}`);
+              if (field.min !== undefined && num < field.min)
+                errors.push(`${field.label} must be ≥ ${field.min}`);
+              if (field.max !== undefined && num > field.max)
+                errors.push(`${field.label} must be ≤ ${field.max}`);
             }
           }
         }
 
         return {
           ...n,
-          data: { ...n.data, config: newConfig, isValid: errors.length === 0, validationErrors: errors },
+          data: {
+            ...n.data,
+            config: newConfig,
+            isValid: errors.length === 0,
+            validationErrors: errors,
+          },
         };
       }),
     });
@@ -185,7 +201,13 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
   // ---------------------------------------------------------------------------
   pushSnapshot: () => {
     const { nodes, edges, past } = get();
-    set({ past: [...past.slice(-49), { nodes: structuredClone(nodes), edges: structuredClone(edges) }], future: [] }); // Cap undo stack at 50 snapshots
+    set({
+      past: [
+        ...past.slice(-49),
+        { nodes: structuredClone(nodes), edges: structuredClone(edges) },
+      ],
+      future: [],
+    }); // Cap undo stack at 50 snapshots
   },
 
   undo: () => {
@@ -194,7 +216,10 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
     const prev = past[past.length - 1];
     set({
       past: past.slice(0, -1),
-      future: [{ nodes: structuredClone(nodes), edges: structuredClone(edges) }, ...get().future],
+      future: [
+        { nodes: structuredClone(nodes), edges: structuredClone(edges) },
+        ...get().future,
+      ],
       nodes: prev.nodes,
       edges: prev.edges,
     });
@@ -206,7 +231,10 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
     const next = future[0];
     set({
       future: future.slice(1),
-      past: [...get().past, { nodes: structuredClone(nodes), edges: structuredClone(edges) }],
+      past: [
+        ...get().past,
+        { nodes: structuredClone(nodes), edges: structuredClone(edges) },
+      ],
       nodes: next.nodes,
       edges: next.edges,
     });
@@ -222,7 +250,7 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
       id: crypto.randomUUID(),
       name: workflowName,
       version: workflowVersion,
-      description: '',
+      description: "",
       createdAt: now,
       updatedAt: now,
       nodes: nodes.map((n) => ({
@@ -234,9 +262,9 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
       edges: edges.map((e) => ({
         id: e.id,
         source: e.source,
-        sourcePort: e.sourceHandle || '',
+        sourcePort: e.sourceHandle || "",
         target: e.target,
-        targetPort: e.targetHandle || '',
+        targetPort: e.targetHandle || "",
       })),
     };
   },

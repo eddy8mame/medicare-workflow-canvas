@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useWorkflowStore } from '../../store/workflowStore';
+import { useState } from "react";
+
+import { useWorkflowStore } from "../../store/workflowStore";
 
 export function Toolbar() {
   const undo = useWorkflowStore((s) => s.undo);
@@ -13,7 +14,7 @@ export function Toolbar() {
   const edges = useWorkflowStore((s) => s.edges);
 
   const [showExport, setShowExport] = useState(false);
-  const [exportData, setExportData] = useState('');
+  const [exportData, setExportData] = useState("");
 
   function handleExport() {
     const config = exportWorkflow();
@@ -60,7 +61,10 @@ export function Toolbar() {
         </div>
 
         <div className="toolbar__right">
-          <button className="toolbar__btn toolbar__btn--primary" onClick={handleExport}>
+          <button
+            className="toolbar__btn toolbar__btn--primary"
+            onClick={handleExport}
+          >
             Export Config
           </button>
         </div>
@@ -68,19 +72,36 @@ export function Toolbar() {
 
       {/* Export modal */}
       {showExport && (
-        <div className="export-modal__overlay" onClick={() => setShowExport(false)}>
+        <div
+          className="export-modal__overlay"
+          onClick={() => setShowExport(false)}
+        >
           <div className="export-modal" onClick={(e) => e.stopPropagation()}>
             <div className="export-modal__header">
               <h3>Workflow Config (JSON)</h3>
-              <button className="export-modal__close" onClick={() => setShowExport(false)}>×</button>
+              <button
+                className="export-modal__close"
+                onClick={() => setShowExport(false)}
+              >
+                ×
+              </button>
             </div>
             <div className="export-modal__description">
-              This is the versioned config artifact the canvas emits. In the production system, this would be committed to Git and consumed by Temporal workers.
+              This is the versioned config artifact the canvas emits. In the
+              production system, this would be committed to Git and consumed by
+              Temporal workers.
             </div>
             <pre className="export-modal__code">{exportData}</pre>
             <div className="export-modal__actions">
-              <button className="toolbar__btn" onClick={handleCopy}>Copy to Clipboard</button>
-              <button className="toolbar__btn" onClick={() => setShowExport(false)}>Close</button>
+              <button className="toolbar__btn" onClick={handleCopy}>
+                Copy to Clipboard
+              </button>
+              <button
+                className="toolbar__btn"
+                onClick={() => setShowExport(false)}
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>

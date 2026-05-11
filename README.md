@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# Medicare Workflow Canvas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React Flow workflow authoring surface for Medicare claims processing. Nodes, schemas, and validation are driven by a Pydantic → Zod codegen pipeline, published as a versioned NPM package from the backend.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend has no hardcoded node definitions. The entire node library — configuration schemas, port contracts, presentation metadata, and Zod validators — is consumed from `@eddy8mame/workflow-schemas`, a package generated from Python/Pydantic models in the [backend API](https://github.com/eddy8mame/wmedicare-workflow-api).
 
-## React Compiler
+Adding a new node type requires no frontend code changes. Define a Pydantic model, add it to the backend registry, run the export script, and republish the package.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Pipeline
+Pydantic model → JSON Schema → TypeScript types + Zod schemas → NPM package → Frontend registry
 
-## Expanding the ESLint configuration
+### Node Library (Three-Tier)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Primitives** — atomic operations: HTTP Request, Conditional Branch, Data Transform, Auth Token
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Composites** — encapsulated sub-flows: Lookup Patient, Verify Eligibility, Validate Claim Codes
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Workflows** — end-to-end orchestrations: Process Claim
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
+
+- Schema-driven property panel generated from backend models
+- Drag-and-drop node palette organized by tier
+- Typed I/O port connections
+- Undo/redo with snapshot history
+- Workflow export as versioned JSON config
+- Zod runtime validation attached per node type
+
+## Stack
+
+React, TypeScript, React Flow, Zustand, Vite
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Requires a `.npmrc` configured for `@eddy8mame` GitHub Packages scope.

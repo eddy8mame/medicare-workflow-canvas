@@ -1,20 +1,23 @@
-import { type DragEvent, useState } from 'react';
-import { getNodesByTier } from '../../schemas/nodeRegistry';
-import { NodeIcon } from '../canvas/NodeIcon';
-import type { NodeRegistration, NodeTier } from '../../types/nodes';
+import { type DragEvent, useState } from "react";
+
+import { getNodesByTier } from "../../schemas/nodeRegistry";
+import type { NodeRegistration, NodeTier } from "../../types/nodes";
+import { NodeIcon } from "../canvas/NodeIcon";
 
 const tierMeta: Record<NodeTier, { label: string; description: string }> = {
-  primitive: { label: 'Primitives', description: 'Atomic operations' },
-  composite: { label: 'Composites', description: 'Combined operations' },
-  workflow: { label: 'Workflows', description: 'Full processes' },
+  primitive: { label: "Primitives", description: "Atomic operations" },
+  composite: { label: "Composites", description: "Combined operations" },
+  workflow: { label: "Workflows", description: "Full processes" },
 };
 
-const tierOrder: NodeTier[] = ['primitive', 'composite', 'workflow'];
+const tierOrder: NodeTier[] = ["primitive", "composite", "workflow"];
 
 export function NodePalette() {
   const grouped = getNodesByTier();
-  const [expandedTiers, setExpandedTiers] = useState<Set<NodeTier>>(new Set(['primitive', 'composite', 'workflow']));
-  const [search, setSearch] = useState('');
+  const [expandedTiers, setExpandedTiers] = useState<Set<NodeTier>>(
+    new Set(["primitive", "composite", "workflow"]),
+  );
+  const [search, setSearch] = useState("");
 
   function toggleTier(tier: NodeTier) {
     setExpandedTiers((prev) => {
@@ -26,15 +29,17 @@ export function NodePalette() {
   }
 
   function onDragStart(e: DragEvent, nodeType: string) {
-    e.dataTransfer.setData('application/reactflow-nodetype', nodeType);
-    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData("application/reactflow-nodetype", nodeType);
+    e.dataTransfer.effectAllowed = "move";
   }
 
   function filterNodes(nodes: NodeRegistration[]) {
     if (!search.trim()) return nodes;
     const q = search.toLowerCase();
     return nodes.filter(
-      (n) => n.label.toLowerCase().includes(q) || n.description.toLowerCase().includes(q)
+      (n) =>
+        n.label.toLowerCase().includes(q) ||
+        n.description.toLowerCase().includes(q),
     );
   }
 
@@ -67,7 +72,9 @@ export function NodePalette() {
                 className="node-palette__tier-header"
                 onClick={() => toggleTier(tier)}
               >
-                <span className="node-palette__tier-arrow">{isExpanded ? '▼' : '▶'}</span>
+                <span className="node-palette__tier-arrow">
+                  {isExpanded ? "▼" : "▶"}
+                </span>
                 <span className="node-palette__tier-label">{meta.label}</span>
                 <span className="node-palette__tier-count">{nodes.length}</span>
               </button>
@@ -84,12 +91,19 @@ export function NodePalette() {
                       draggable
                       onDragStart={(e) => onDragStart(e, reg.type)}
                     >
-                      <div className="node-palette__item-icon" style={{ color: reg.color }}>
+                      <div
+                        className="node-palette__item-icon"
+                        style={{ color: reg.color }}
+                      >
                         <NodeIcon name={reg.icon} size={18} color={reg.color} />
                       </div>
                       <div className="node-palette__item-info">
-                        <div className="node-palette__item-name">{reg.label}</div>
-                        <div className="node-palette__item-desc">{reg.description}</div>
+                        <div className="node-palette__item-name">
+                          {reg.label}
+                        </div>
+                        <div className="node-palette__item-desc">
+                          {reg.description}
+                        </div>
                       </div>
                     </div>
                   ))}

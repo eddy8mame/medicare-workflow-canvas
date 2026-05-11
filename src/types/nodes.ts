@@ -1,6 +1,6 @@
-import { z } from 'zod'; // Ensure Zod is imported
+import { z } from "zod"; // Ensure Zod is imported
 
-/** 
+/**
  * Core type definitions for the Medicare workflow canvas node system.
  * These types define the three-layer node library architecture
  * and the schema-driven property panel contract.
@@ -9,12 +9,18 @@ import { z } from 'zod'; // Ensure Zod is imported
 // ---------------------------------------------------------------------------
 // Node tier classification
 // ---------------------------------------------------------------------------
-export type NodeTier = 'primitive' | 'composite' | 'workflow';
+export type NodeTier = "primitive" | "composite" | "workflow";
 
 // ---------------------------------------------------------------------------
 // Schema field types — drives property panel UI generation
 // ---------------------------------------------------------------------------
-export type FieldType = 'string' | 'number' | 'boolean' | 'enum' | 'object' | 'array';
+export type FieldType =
+  | "string"
+  | "number"
+  | "boolean"
+  | "enum"
+  | "object"
+  | "array";
 
 export interface SchemaField {
   key: string;
