@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@eddy8mame/workflow-schemas": "^1.4.0",
+    "@vercel/analytics": "^2.0.1",
     "@xyflow/react": "^12.10.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",

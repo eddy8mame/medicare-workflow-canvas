@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { ReactFlowProvider } from "@xyflow/react";
 
 import { WorkflowCanvas } from "./components/canvas/WorkflowCanvas";
@@ -7,6 +8,7 @@ import { NodePalette } from "./components/sidebar/NodePalette";
 
 export default function App() {
   return (
+    <>
     <ReactFlowProvider>
       <div className="app">
         <Toolbar />
@@ -17,5 +19,7 @@ export default function App() {
         </div>
       </div>
     </ReactFlowProvider>
+    <Analytics />
+    </>
   );
 }
